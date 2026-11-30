@@ -74,7 +74,28 @@ module.exports = async function handler(req, res) {
     if (!upstream.ok) return json(res, 502, { error: true, message: "ফলাফল প্রদানকারী সার্ভার এখন সাড়া দিচ্ছে না (HTTP " + upstream.status + ")। কিছুক্ষণ পর চেষ্টা করুন।" }, origin);
     return json(res, 200, data, origin);
   } catch (error) {
-    const timeout = error && (error.name === "TimeoutError" || error.name === "AbortError");
+    console.error("RESULT API ERROR:", error);
+    console.error("ERROR NAME:", error?.name);
+    console.error("ERROR CODE:", error?.cause?.code);
+    console.error("ERROR MESSAGE:", error?.message);
+
+    const timeout = error && (
+        error.name === "TimeoutError" ||
+        error.name === "AbortError"
+    );
+
+    return json(res, 502, {
+        error: true,
+        message: timeout
+            ? "ফলাফল সার্ভার থেকে উত্তর পেতে বেশি সময় লাগছে।"
+            : "Vercel থেকে ফলাফল সার্ভারে সংযোগ ব্যর্থ হয়েছে।",
+        diagnostic: {
+            name: error?.name || "Unknown",
+            code: error?.cause?.code || "",
+            details: error?.message || "Unknown error"
+        }
+    }, origin);
+}
     return json(res, 502, { error: true, message: timeout ? "ফলাফল সার্ভার থেকে উত্তর পেতে বেশি সময় লাগছে। পরে আবার চেষ্টা করুন।" : "Vercel সার্ভার ফলাফল প্রদানকারীর সঙ্গে সংযোগ করতে পারেনি। API সাময়িকভাবে বন্ধ থাকতে পারে।" }, origin);
   }
 };
