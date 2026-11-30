@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/result.js": {
+      "maxDuration": 30
+    }
+  }
+}
