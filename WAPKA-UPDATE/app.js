@@ -192,7 +192,7 @@ $('#postForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)ret
 
 // Result API is hosted separately on your Vercel project.
 // After deploying, replace this placeholder with your real Vercel URL.
-const RESULT_API_URL = 'https://YOUR-VERCEL-PROJECT.vercel.app/api/result';
+const RESULT_API_URL = 'https://ismaile-education-api.vercel.app/api/result';
 // The upstream data provider is third-party, not an official government API.
 const yearSelect=$('#resultYear');
 if(yearSelect){const y=new Date().getFullYear();for(let n=y;n>=2005;n--){const o=document.createElement('option');o.value=String(n);o.textContent=String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);yearSelect.appendChild(o)}}
